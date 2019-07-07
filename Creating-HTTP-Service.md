@@ -16,20 +16,3 @@ HTTP Service 是 xyhttpd 中对业务逻辑的抽象，所有 HTTP Service 的�
 每个 HTTP Service 对于到达的请求，都可以选择拦截并处理以及忽略两种操作。如果请求没有被任何 HTTP Service 处理，xyhttpd 框架内部将会产生一个 404 响应。这一特性可结合 http_service_chain 使用，以便组合多个 HTTP Service，实现更加复杂的请求处理逻辑。一个 http_service_chain 也是一个 http_service，其 serve 方法不直接处理请求。但是，一个 http_service_chain 对象可以持有一系列其它 HTTP Service 的引用，http_service_chain 会逐个尝试调用这些 HTTP Service，直到请求被某个 HTTP Service 处理。
 
 比如包含一个 local_file_service 和一个 proxy_pass_service 的 http_chain_service。首先，请求会交由 local_file_service 处理，local_file_service 会尝试在网站主目录下寻找请求的静态文件，如果找到，则处理请求，发送静态文件；如果未找到，则直接返回。如果请求的静态文件不存在，http_service_chain 会继续调用后面的 proxy_pass_service，反向代理发送到后端业务服务器。这种组合可以用来为后端的其他服务分担压力，提高系统吞吐量。
-
-# xyhttpd 提供的 HTTP Service
-
-响应类：
-
-* local_file_service
-* proxy_pass_service
-
-容器类：
-
-* http_service_chain
-* host_dispatch_service 
-
-工具类：
-
-* logger_service
-* tls_filter_service
