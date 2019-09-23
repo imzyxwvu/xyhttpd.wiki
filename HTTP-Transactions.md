@@ -2,6 +2,14 @@ An **HTTP transaction** is _a resource invocation to be served_. HTTP transactio
 
 HTTP transactions provides a convenient interface. To use the interface, you need handles to them. Handles to HTTP transactions can be found in the `void serve(http_trx &tx)` callback of HTTP services. If you want to directly handle HTTP transaction instead of using predefined services, you may simply override the `serve` method of `class http_service` or use `class lambda_service`. Lua and JavaScript applets will also be able to define HTTP services and serve HTTP transactions.
 
+```c++
+class example_service : public http_service {
+    virtual void serve(http_trx &tx) {
+        // tx is the transaction handle
+    }
+};
+```
+
 Interface
 =========
 This subset of service APIs simply allow you to do what you want and do not have to concern about HTTP details. You just need to know about which file to provide, which backend service to forward to, or which URI to redirect the user agent to, according to what `request` indicates. When necessary, you can also turn the transaction into a WebSocket (via `accept_websocket`), or a raw stream (via HTTP/1.1 upgrade).
